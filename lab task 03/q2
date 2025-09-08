@@ -1,0 +1,31 @@
+ include irvine32.inc
+
+BASE EQU 15
+HEIGHT EQU 50
+HALF EQU 2
+
+.data
+area DWORD ?
+msg BYTE "Area of triangle is: ",0
+
+.code
+
+main PROC
+
+mov eax,BASE
+mov ecx,HEIGHT
+MUL ecx
+
+mov ecx,HALF
+
+div ecx
+
+mov area,eax
+mov edx,offset msg
+call WriteString
+call WriteInt
+
+exit
+
+main endp
+END main
