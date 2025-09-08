@@ -17,7 +17,7 @@ mov ecx,HEIGHT
 MUL ecx
 
 mov ecx,HALF
-
+mov edx, 0
 div ecx
 
 mov area,eax
