@@ -1,0 +1,59 @@
+include irvine32.inc
+
+
+Salary EQU 25000
+per_day EQU 830
+Extra_hours EQU 600
+
+
+.data
+net_salary DWORD ?
+msg BYTE "Enter the Number of  Leaves: " ,0
+msg1 BYTE "Enter the Number of Extra Hours Worked: ",0
+msg2 BYTE "Net Salary is:",0
+
+
+
+
+
+.code
+main PROC
+
+mov edx,OFFSET msg
+call WriteString
+call ReadInt
+mov ecx,eax
+mov eax,per_day
+mul ecx
+
+mov ebx,Salary
+
+sub ebx,eax
+
+
+
+mov edx,OFFSET msg1
+call WriteString
+call ReadInt
+mov ecx,eax
+mov eax,Extra_hours
+MUL ecx
+
+add ebx,eax
+
+
+mov net_salary,ebx
+
+mov edx,OFFSET msg2
+call WriteString
+mov eax,net_salary
+call WriteInt
+
+
+
+
+
+exit
+
+main endp
+END main
