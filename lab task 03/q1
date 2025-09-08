@@ -1,0 +1,55 @@
+INCLUDE irvine32.inc
+
+.data
+msgC BYTE "Enter the Value of C: ",0
+msgA BYTE "Enter the Value of A: ",0
+msgB BYTE "Enter the Value of B: ",0
+msgR BYTE "The Result = (A + B) - (C * 2) is: ",0
+
+A DWORD ?
+B DWORD ?
+D DWORD ?
+Result DWORD ?
+
+.code
+main PROC
+
+    ; Input C
+    mov edx, OFFSET msgC
+    call WriteString
+    call ReadInt
+
+    ; Input A
+    mov edx, OFFSET msgA
+    call WriteString
+    call ReadInt
+
+
+    ; Input B
+    mov edx, OFFSET msgB
+    call WriteString
+    call ReadInt
+
+   ; Compute (A + B)
+    mov eax, A
+    add eax, B      ; eax = A + B
+    mov ebx ,eax
+
+    ; Compute (C * 2)
+    mov ecx, D
+    mov eax , 2
+    mul ecx
+
+    ; Final result = (A + B) - (C * 2)
+    sub ebx, eax
+    mov Result, eax
+
+    ; Print result
+    mov edx, OFFSET msgR
+    call WriteString
+    mov eax, Result
+    call WriteInt
+
+    exit
+main ENDP
+END main
